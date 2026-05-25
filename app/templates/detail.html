@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ post.title }}</title>
+</head>
+<body>
+
+<h1>{{ post.title }}</h1>
+
+<p>{{ post.content }}</p>
+
+<hr>
+
+<h2>Comments</h2>
+
+{% for comment in comments %}
+
+<div>
+
+    <b>{{ comment.user.username }}</b>
+
+    <p>{{ comment.text }}</p>
+
+</div>
+
+{% endfor %}
+
+<hr>
+
+<h3>Add Comment</h3>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    <textarea name="text"
+              placeholder="Write comment"></textarea>
+
+    <button type="submit">Comment</button>
+
+</form>
+
+</body>
+</html>
